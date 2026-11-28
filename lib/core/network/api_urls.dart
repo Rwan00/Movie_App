@@ -4,6 +4,8 @@ class ApiUrls {
 
   static String endpointPath(String endpoint) =>
       "$baseUrl/$endpoint?api_key=$apiKey";
+  static String imageUrl(String url) =>
+      "https://image.tmdb.org/t/p/w500$url";
 
   static const String nowPlayingMovies = "/movie/now_playing";
   static const String popularMovies = "/movie/popular";

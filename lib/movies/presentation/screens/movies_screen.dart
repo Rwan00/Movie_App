@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:movie_app/core/network/api_urls.dart';
 
 import 'package:movie_app/core/utils/app_constence.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -54,7 +55,7 @@ class MoviesScreen extends StatelessWidget {
                           blendMode: BlendMode.dstIn,
                           child: CachedNetworkImage(
                             height: 560,
-                            imageUrl: AppConstence.imageUrl(item.backdropPath),
+                            imageUrl: ApiUrls.imageUrl(item.backdropPath),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -146,7 +147,7 @@ class MoviesScreen extends StatelessWidget {
                           child: CachedNetworkImage(
                             width: 120,
                             fit: BoxFit.cover,
-                              imageUrl: AppConstence.imageUrl(movie.backdropPath),
+                              imageUrl: ApiUrls.imageUrl(movie.backdropPath),
                             placeholder: (context,url)=>Shimmer.fromColors(
                                baseColor: Colors.grey[850]!, 
                                highlightColor: Colors.grey[800]!,
@@ -213,7 +214,7 @@ class MoviesScreen extends StatelessWidget {
                           child: CachedNetworkImage(
                             width: 120,
                             fit: BoxFit.cover,
-                             imageUrl: AppConstence.imageUrl(movie.backdropPath),
+                             imageUrl: ApiUrls.imageUrl(movie.backdropPath),
                             placeholder: (context,url)=>Shimmer.fromColors(
                                baseColor: Colors.grey[850]!, 
                                highlightColor: Colors.grey[800]!,
