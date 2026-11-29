@@ -6,6 +6,7 @@ import 'package:movie_app/core/services/service_locator.dart';
 
 import 'package:movie_app/core/utils/app_constence.dart';
 import 'package:movie_app/movies/presentation/controllers/movie_bloc.dart';
+import 'package:movie_app/movies/presentation/controllers/movie_events.dart';
 
 import 'package:movie_app/movies/presentation/widgets/now_playing_widget.dart';
 import 'package:movie_app/movies/presentation/widgets/popular_items_widget.dart';
@@ -17,7 +18,7 @@ class MoviesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl<MovieBloc>(),
+      create: (context) => sl<MovieBloc>()..add(GetNowPlayingMoviesEvent()),
       child: Scaffold(
         backgroundColor: Colors.black,
         body: SingleChildScrollView(

@@ -2,16 +2,26 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/network/api_urls.dart';
 import 'package:movie_app/core/utils/app_constence.dart';
-import 'package:movie_app/core/utils/dummy.dart';
+import 'package:movie_app/core/utils/app_enums.dart';
+
+import 'package:movie_app/movies/presentation/controllers/movie_bloc.dart';
+import 'package:movie_app/movies/presentation/controllers/movie_state.dart';
 
 class NowPlayingWidget extends StatelessWidget {
   const NowPlayingWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return   FadeIn(
+    return BlocBuilder<MovieBloc, MovieState>(
+      builder: (context, state) {
+        switch (state.nowPlayingState) {
+          case RequestState.loading:
+            return SizedBox(height: 400, child: Center(child: CircularProgressIndicator()));
+          case RequestState.loaded:
+            return FadeIn(
               duration: Duration(microseconds: 500),
               child: CarouselSlider(
                 options: CarouselOptions(
@@ -19,7 +29,7 @@ class NowPlayingWidget extends StatelessWidget {
                   viewportFraction: 1,
                   onPageChanged: (index, reason) {},
                 ),
-                items: moviesList.map((item) {
+                items: state.nowPlayingMovies.map((item) {
                   return GestureDetector(
                     key: Key(AppConstence.openMenuMinimalDetails),
                     onTap: () {},
@@ -93,7 +103,15 @@ class NowPlayingWidget extends StatelessWidget {
                   );
                 }).toList(),
               ),
-            )
-           ;
+            );
+
+          case RequestState.error:
+            return SizedBox(
+              height: 400,
+              child: Center(child: Text(state.nowPlayingMessage)),
+            );
+        }
+      },
+    );
   }
 }
